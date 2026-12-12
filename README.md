@@ -24,8 +24,8 @@
 
 ### What even is the point of this?
 
-> Idk, i got bored one day and decided to rewrite my ags bar into quickshell.
-> i ended up having way too much fun coding this entire thing and uh...
-> idk man, i feel like most people like to use status bars and i kinda don't want to do that?
-> i mean, its a bit boring that every single quickshell rice ends up being some kinda of material ui slop and every single rice kinda looks the same.
-> i never seen anybody make a FUNCTIONAL TASKBAR LIKE IN KDE. so i made this non sense. out of spite.
+> Idk, i got bored one day and decided to rewrite my ags bar into quickshell. <br>
+> i ended up having way too much fun coding this entire thing and uh... <br>
+> idk man, i feel like most people like to use status bars and i kinda don't want to do that? <br>
+> i mean, its a bit boring that every single quickshell rice ends up being some kinda of material ui slop and every single rice kinda looks the same. <br>
+> i never seen anybody make a FUNCTIONAL TASKBAR LIKE IN KDE. so i made this non sense. out of spite. <br>
