@@ -16,11 +16,11 @@
 
 ### Features that makes you question my sanity:
 
-> Wallhaven integration
-> Pywal integration
-> Idk a imagel carrousel?
-> A Start Menu
-> Notification Daemon
+- Wallhaven integration
+- Pywal integration
+- Idk a imagel carrousel?
+- A Start Menu
+- Notification Daemon
 
 ### What even is the point of this?
 
