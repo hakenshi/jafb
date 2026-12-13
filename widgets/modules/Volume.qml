@@ -47,11 +47,11 @@ RowLayout {
         PanelWindow {
             anchors.bottom: true
             margins {
-                bottom: screen.height / 12
+                bottom: screen.height / 15
             }
             exclusiveZone: 0
-            implicitWidth: 350
-            implicitHeight: 50
+            implicitWidth: 310
+            implicitHeight: 45
             color: "transparent"
             mask: Region {}
 
@@ -83,7 +83,7 @@ RowLayout {
                     }
                     Rectangle {
                         Layout.fillWidth: true
-                        implicitHeight: 8
+                        implicitHeight: 5
                         radius: 4
                         color: Qt.alpha(Theme.accent, .3)
                         Rectangle {
