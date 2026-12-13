@@ -9,7 +9,7 @@ import QtQuick.Layouts
 import qs.widgets.common as Common
 import qs.services as Services
 
-Rectangle{
+Rectangle {
         id: appRow
         required property QS.DesktopEntry modelData
         readonly property bool isCurrent: ListView.isCurrentItem
@@ -55,12 +55,11 @@ Rectangle{
             }
             Common.Button {
                 visible: appRow.isCurrent
-                color: Services.Theme.accent
                 borderRadius: 6
                 px: 5
                 py: 10
                 Common.Button.Label {
-                    text: "Launch"
+                    text: "󰘌"
                     color: Services.Theme.fg
                 }
             }
@@ -69,4 +68,4 @@ Rectangle{
         TapHandler {
             onTapped: runner.launch(appRow.modelData)
         }
-    }
+}
