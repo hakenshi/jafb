@@ -1,9 +1,39 @@
+pragma Singleton
 import QtQml
 
 QtObject {
+    enum Purity {
+        NONE = 0,
+        SFW = 100,
+        SKETCHY = 10,
+        NSFW = 1,
+        ALL = 111
+    }
+    enum Categories {
+        NONE = 0,
+        GENERAL = 100,
+        ANIME = 10,
+        PEOPLE = 1,
+        ALL = 111
+    }
+
+    enum Sorting {
+        DATE_ADDED,
+        RELEVANCE,
+        RANDOM,
+        VIEWS,
+        FAVORITES,
+        TOPLIST
+    }
+
+    enum Order {
+        ASC,
+        DESC
+    }
+
     property string wallpaperId: ""
     property string url: ""
-    property string purity: ""
+    property int purity: WallhavenTypes.Purity.SFW
     property list<string> colors: []
     property int file_size: 0
     property string file_type: ""
@@ -13,6 +43,22 @@ QtObject {
     property Thumbs thumbs: Thumbs {}
     property list<Tag> tags: []
     property string path: ""
+
+    component Query: QtObject {
+        property list<string> tagnames
+        property string wallpaperId
+        property string fileType
+        property string likeWallpaperId
+        property int purity: WallhavenTypes.Purity.SFW
+        property int category: WallhavenTypes.Categories.ALL
+        property int sorting: WallhavenTypes.Sorting.DATE_ADDED
+        property int order: WallhavenTypes.Order.DESC
+        property string topRange: "1M"
+        property string atLeast: "1920x1080"
+        property list<string> resolutions: ["1920x1080", "1920x1200"]
+        property list<string> ratios: ['16x9', '16x10'] 
+        property WallhavenTypes.Color color: Color {}
+    }
 
     component Thumbs: QtObject {
       property string large: ""
