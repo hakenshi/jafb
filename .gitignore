@@ -3,3 +3,9 @@
 .docs.html
 design/
 .qmlls.ini
+.config.json
+.env
+__pycache__/
+*.py[cod]
+*$py.class
+
