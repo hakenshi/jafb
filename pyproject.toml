@@ -1,0 +1,9 @@
+[project]
+name = "quickshell-scripts"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["requests>=2"]
+
+[tool.basedpyright]
+include = ["scripts"]
+typeCheckingMode = "basic"
