@@ -13,28 +13,6 @@ def _get_headers() -> dict[str, str]:
     return {"X-API-Key": api_key} if api_key else {}
 
 
-def _serialize_wallpaper(wallpaper: dict[str, Any]) -> dict[str, Any]:
-    return {
-        "wallpaper_id": wallpaper["id"],
-        "url": wallpaper["url"],
-        "purity": wallpaper["purity"],
-        "category": wallpaper["category"],
-        "dimensions": {
-            "x": wallpaper["dimension_x"],
-            "y": wallpaper["dimension_y"],
-            "resolution": wallpaper["resolution"],
-        },
-        "file": {
-            "size": wallpaper["file_size"],
-            "type": wallpaper["file_type"],
-        },
-        "colors": wallpaper["colors"],
-        "path": wallpaper["path"],
-        "thumbs": wallpaper["thumbs"],
-        "tags": wallpaper.get("tags", []),
-    }
-
-
 def build_wallpaper_request(wallpaper_id: str) -> dict[str, Any]:
     url = f"https://wallhaven.cc/api/v1/w/{wallpaper_id}"
     response = r.get(url, headers=_get_headers(), timeout=15)
