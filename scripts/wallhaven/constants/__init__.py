@@ -8,6 +8,9 @@ WALLPAPER_DIR: Path = Path(
     os.getenv("WALLHAVEN_DIR", Path.home() / "Pictures")
 ).expanduser()
 
+DB_PATH: Path = Path(
+    os.getenv("WALLHAVEN_DB", Path.home() / ".local/share/wallhaven/wallpapers.db")
+).expanduser()
 IMAGE_EXTENSIONS: tuple[str, ...] = (
     ".png",
     ".jpg",
