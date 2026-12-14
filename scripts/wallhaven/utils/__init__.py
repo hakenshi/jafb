@@ -53,6 +53,7 @@ def serialize_wallpaper(
     }
 
 
+def extract_wallpaper_id(path: Path) -> str:
     stem = path.stem
     if stem.startswith("wallhaven-"):
         return stem.removeprefix("wallhaven-")
@@ -74,8 +75,7 @@ def find_local_wallpaper(
     if not directory.exists():
         return None
 
-    candidates = (f"wallhaven-{wallpaper_ref}", wallpaper_ref)
-    for prefix in candidates:
+    for prefix in (f"wallhaven-{wallpaper_ref}", wallpaper_ref):
         for ext in IMAGE_EXTENSIONS:
             candidate = directory / f"{prefix}{ext}"
             if candidate.is_file():
