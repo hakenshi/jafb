@@ -209,10 +209,4 @@ def parse_args(
             "seed": args.seed,
         }
         args.params = {k: v for k, v in raw_params.items() if v is not None}
-
-    if args.command == "download":
-        pass
-    if args.command == "set":
-        pass
-
     return args
