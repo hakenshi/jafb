@@ -5,10 +5,11 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-def build_request(**params):
+def build_request(url="https://wallhaven.cc/api/v1/search", **params):
     api_key = os.getenv("WALLHAVEN_API_KEY")
     headers = {"X-API-Key": api_key} if api_key else {}
-    response = r.get("https://wallhaven.cc/api/v1/search", params, headers=headers)
+    response = r.get(url, params=params, headers=headers, timeout=15)
+    response.raise_for_status()
     data = response.json()["data"]
     return [
         {
@@ -33,13 +34,4 @@ def build_request(**params):
     ]
 
 
-default_params = {
-    "purity": "100",
-    "order": "asc",
-    "categories": "101",
-    "sorting": "date_added",
-    "atleast": "1920x1080",
-    "resolutions": "1920x1080,1920x1200",
-    "ratios": "16x9,16x10",
-    "page": 1,
-}
+
