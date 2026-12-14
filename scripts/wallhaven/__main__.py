@@ -21,11 +21,11 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "list":
             if args.all:
                 result = {
-                    "user": list_local_wallpapers(),
+                    "user": list_local_wallpapers(args.params),
                     "api": build_search_request(**args.params),
                 }
             elif args.user:
-                result = list_local_wallpapers()
+                result = list_local_wallpapers(args.params)
             else:
                 result = build_search_request(**args.params)
             print(json.dumps(result, indent=2))
