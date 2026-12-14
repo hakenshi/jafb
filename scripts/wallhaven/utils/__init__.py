@@ -1,16 +1,7 @@
-import mimetypes
-import subprocess
-import time
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlparse
-
-import pywal
-import requests
-from dotenv import dotenv_values, set_key, unset_key
 
 from ..constants import IMAGE_EXTENSIONS, WALLPAPER_DIR
-from ..request import ENV_PATH, build_wallpaper_request
 
 
 def resolve_bitmask(value: str, bit_map: dict[str, int], field_name: str) -> str:
@@ -34,7 +25,34 @@ def resolve_bitmask(value: str, bit_map: dict[str, int], field_name: str) -> str
     return f"{mask:03b}"
 
 
-def _extract_wallpaper_id(path: Path) -> str:
+def serialize_wallpaper(
+    wallpaper: dict[str, Any],
+    *,
+    colors: list[str] | None = None,
+    tags: list[dict[str, Any]] | None = None,
+    thumbs: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    return {
+        "wallpaper_id": wallpaper.get("wallpaper_id", wallpaper.get("id", "")),
+        "url": wallpaper.get("url", ""),
+        "purity": wallpaper.get("purity", "sfw"),
+        "category": wallpaper.get("category", "general"),
+        "dimensions": {
+            "x": wallpaper.get("dimension_x", wallpaper.get("width", 0)),
+            "y": wallpaper.get("dimension_y", wallpaper.get("height", 0)),
+            "resolution": wallpaper.get("resolution", ""),
+        },
+        "file": {
+            "size": wallpaper.get("file_size", 0),
+            "type": wallpaper.get("file_type", ""),
+        },
+        "colors": colors if colors is not None else wallpaper.get("colors", []),
+        "path": wallpaper.get("path", ""),
+        "thumbs": thumbs if thumbs is not None else wallpaper.get("thumbs", {}),
+        "tags": tags if tags is not None else wallpaper.get("tags", []),
+    }
+
+
     stem = path.stem
     if stem.startswith("wallhaven-"):
         return stem.removeprefix("wallhaven-")
