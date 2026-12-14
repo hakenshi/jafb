@@ -5,11 +5,10 @@ import sys
 import requests
 
 from .parser import build_parser, parse_args
-from .request import build_search_request
-from .utils import (
+from .request import build_search_request, manage_api_key
+from .wallpaper import (
     download_wallpaper,
     list_local_wallpapers,
-    manage_api_key,
     set_wallpaper,
 )
 
