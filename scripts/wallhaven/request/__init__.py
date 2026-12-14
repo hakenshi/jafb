@@ -1,11 +1,12 @@
 import os
-from pathlib import Path
 from typing import Any
 
 import requests as r
-from dotenv import load_dotenv
+from dotenv import dotenv_values, load_dotenv, set_key, unset_key
 
-ENV_PATH = Path(__file__).resolve().parent.parent / ".env"
+from ..constants import ENV_PATH
+from ..utils import serialize_wallpaper
+
 
 def _get_headers() -> dict[str, str]:
     load_dotenv(ENV_PATH, override=True)
@@ -17,11 +18,17 @@ def build_wallpaper_request(wallpaper_id: str) -> dict[str, Any]:
     url = f"https://wallhaven.cc/api/v1/w/{wallpaper_id}"
     response = r.get(url, headers=_get_headers(), timeout=15)
     response.raise_for_status()
-    return _serialize_wallpaper(response.json()["data"])
+    return serialize_wallpaper(response.json()["data"])
 
 
-def build_search_request(**params: Any) -> list[dict[str, Any]]:
+def build_search_request(**params: Any) -> dict[str, Any]:
     url = "https://wallhaven.cc/api/v1/search"
     response = r.get(url, params=params, headers=_get_headers(), timeout=15)
     response.raise_for_status()
-    return [_serialize_wallpaper(w) for w in response.json()["data"]]
+    payload = response.json()
+    return {
+        "data": [serialize_wallpaper(w) for w in payload["data"]],
+        "meta": payload.get("meta", {}),
+    }
+
+
