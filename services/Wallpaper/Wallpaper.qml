@@ -7,5 +7,4 @@ import qs.services
 
 Singleton {
     id: root
-    property string wallpaperDirectory: `${Quickshell.env("HOME")}/.wallpapers`
-} 
+}
