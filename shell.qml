@@ -5,6 +5,7 @@ import Quickshell.Wayland
 import QtQuick
 import qs.widgets.taskbar as Taskbar
 import qs.widgets.modules as Modules
+import qs.widgets.modules.AppLauncher
 import qs.widgets.common as Common
 import qs.services
 
@@ -29,7 +30,7 @@ ShellRoot {
         }
         Taskbar.Start {
             Modules.StartMenu {}
-            Modules.AppLauncher {}
+            AppLauncher {}
         }
         Taskbar.Center {
             Modules.Workspaces {}

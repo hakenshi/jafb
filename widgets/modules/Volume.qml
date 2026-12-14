@@ -10,8 +10,8 @@ RowLayout {
     id: root
     property bool displayOsd: false
     spacing: 6
-    property int volume: Math.round(100 * (Pipewire.defaultAudioSink.audio.volume ?? 0))
-    property bool isMuted: Pipewire.defaultAudioSink.audio.muted
+    property int volume: Math.round(100 * (Pipewire.defaultAudioSink?.audio.volume ?? 0))
+    property bool isMuted: Pipewire.defaultAudioSink?.audio.muted
     readonly property string volumeIcon: {
         if (root.isMuted || root.volume <= 0) {
             return "󰖁";
@@ -93,7 +93,7 @@ RowLayout {
                                 top: parent.top
                                 bottom: parent.bottom
                             }
-                            implicitWidth: parent.width * (Pipewire.defaultAudioSink.audio.volume ?? 0)
+                            implicitWidth: parent.width * (Pipewire.defaultAudioSink.audio?.volume ?? 0)
                             radius: 10
                         }
                     }
