@@ -2,6 +2,8 @@ import os
 from pathlib import Path
 from typing import Any
 
+ENV_PATH: Path = Path(__file__).resolve().parent.parent / ".env"
+
 WALLPAPER_DIR: Path = Path(
     os.getenv("WALLHAVEN_DIR", Path.home() / "Pictures")
 ).expanduser()
